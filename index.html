@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>7 Zamon — Aralash & Avto-O‘tish O‘yini</title>
+  <style>
+    :root {
+      --bg: #f1f5fb;
+      --surface: #ffffff;
+      --soft: #f8fafd;
+      --border: #d8e1ee;
+      --text: #0f172a;
+      --muted: #5b6b82;
+      --indigo: #4338ca;
+      --indigo-dark: #3730a3;
+      --indigo-soft: #eef2ff;
+      --teal: #0f766e;
+      --teal-soft: #f0fdfa;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --red: #b91c1c;
+      --red-soft: #fee2e2;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --shadow: 0 12px 30px rgba(15, 23, 42, 0.07);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-badge {
+      background: linear-gradient(135deg, #4338ca, #0f766e);
+      color: #fff;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      letter-spacing: 0.5px;
+    }
+
+    .logo h1 {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .logo p {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .top-bar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      border: 1px solid #c7d2fe;
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .btn-outline:hover { background: var(--soft); }
+
+    main {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 20px 18px 50px;
+      flex: 1;
+    }
+
+    /* Progress Bar */
+    .prog-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .prog-track {
+      flex: 1;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .prog-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #4338ca, #0f766e);
+      transition: width 0.35s ease;
+    }
+
+    .prog-txt {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--indigo);
+      white-space: nowrap;
+    }
+
+    /* Main Workspace */
+    .workspace {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .task-header {
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+    }
+
+    .task-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .task-badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--teal);
+      background: var(--teal-soft);
+      border: 1px solid #99f6e4;
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+
+    .tense-pill {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--indigo);
+      background: var(--indigo-soft);
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .task-title {
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .task-hint {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* Formula Builder Zone */
+    .sign-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      padding: 5px 12px;
+      border-radius: 8px;
+    }
+
+    .sign-pos { background: var(--green-soft); color: var(--green); }
+    .sign-neg { background: var(--red-soft); color: var(--red); }
+    .sign-ques { background: var(--amber-soft); color: var(--amber); }
+
+    .slot-area {
+      min-height: 62px;
+      border: 2px dashed #94a3b8;
+      border-radius: 12px;
+      background: var(--soft);
+      padding: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+      transition: 0.2s;
+    }
+
+    .slot-area.ok-flash {
+      border-color: var(--green);
+      background: var(--green-soft);
+    }
+
+    .slot-area.err-flash {
+      border-color: var(--red);
+      background: var(--red-soft);
+    }
+
+    .pool-area {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 9px;
+    }
+
+    .tok-btn {
+      background: var(--surface);
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px 15px;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text);
+      transition: 0.12s;
+    }
+
+    .tok-btn:hover:not(:disabled) {
+      border-color: var(--indigo);
+      background: var(--indigo-soft);
+    }
+
+    .tok-btn.active-tok {
+      background: var(--indigo);
+      color: #fff;
+      border-color: var(--indigo);
+    }
+
+    .tok-btn:disabled {
+      opacity: 0.25;
+      cursor: default;
+    }
+
+    /* Instant Pick Cards (USE rules & Key Words) */
+    .select-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .kw-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 10px;
+    }
+
+    .pick-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 15px;
+      text-align: left;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.45;
+      cursor: pointer;
+      color: var(--text);
+      transition: 0.14s;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .pick-card:hover:not(:disabled) {
+      border-color: var(--indigo);
+      background: var(--indigo-soft);
+    }
+
+    .pick-card.ok {
+      border-color: var(--green);
+      background: var(--green-soft);
+      color: #14532d;
+      cursor: default;
+    }
+
+    .pick-card.err-shake {
+      border-color: var(--red);
+      background: var(--red-soft);
+      color: #7f1d1d;
+    }
+
+    .check-box {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 2px solid #94a3b8;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .pick-card.ok .check-box {
+      background: var(--green);
+      border-color: var(--green);
+      color: #fff;
+    }
+
+    .pick-card.err-shake .check-box {
+      background: var(--red);
+      border-color: var(--red);
+      color: #fff;
+    }
+
+    .live-status {
+      margin-top: 14px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      background: var(--soft);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+    }
+
+    .live-status.ok {
+      background: var(--green-soft);
+      border-color: #86efac;
+      color: #14532d;
+    }
+
+    .live-status.err {
+      background: var(--red-soft);
+      border-color: #fca5a5;
+      color: #7f1d1d;
+    }
+
+    /* Right Panel: Live Tense Passport */
+    .passport-card {
+      background: var(--soft);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .passport-top {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .passport-top span {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--indigo);
+      letter-spacing: 0.5px;
+    }
+
+    .passport-top h2 {
+      font-size: 18.5px;
+      margin-top: 2px;
+    }
+
+    .passport-top p {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .mini-dots {
+      display: flex;
+      gap: 4px;
+    }
+
+    .m-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 11px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .m-dot.cur {
+      border-color: var(--indigo);
+      background: var(--indigo-soft);
+      color: var(--indigo);
+    }
+
+    .m-dot.done {
+      border-color: #86efac;
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .pass-sec {
+      margin-bottom: 13px;
+    }
+
+    .pass-sec-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+      letter-spacing: 0.4px;
+    }
+
+    .pass-row {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 11px;
+      font-size: 13px;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pass-row.locked {
+      color: #94a3b8;
+      font-style: italic;
+      background: #f1f5f9;
+    }
+
+    .pass-row code {
+      font-family: Consolas, monospace;
+      font-weight: 700;
+      color: var(--indigo-dark);
+      font-size: 13px;
+    }
+
+    .pass-kw-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pass-kw {
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 7px;
+    }
+
+    .btn-primary {
+      background: var(--indigo);
+      color: #fff;
+      border: none;
+      padding: 13px 24px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover { background: var(--indigo-dark); }
+
+    /* Full Reference Table */
+    .nb-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 480px) {
+      .nb-grid { grid-template-columns: 1fr; }
+    }
+
+    .nb-card {
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .nb-card h3 { font-size: 16px; color: var(--indigo); }
+    .nb-formulas {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 11px;
+      font-size: 12.5px;
+      line-height: 1.7;
+    }
+    .nb-formulas code {
+      background: #e2e8f0;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: Consolas, monospace;
+      font-weight: 700;
+    }
+    .nb-ul { padding-left: 17px; font-size: 13px; line-height: 1.55; }
+    .nb-kws { display: flex; flex-wrap: wrap; gap: 5px; }
+    .nb-kw {
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-badge">7 ZAMON</div>
+    <div>
+      <h1>7 Zamon — Aralash & Avto-O‘tish</h1>
+      <p>Hamma zamonning formulalari, USE qoidalari va Key Words chalkash holda</p>
+    </div>
+  </div>
+  <div class="top-bar-right">
+    <div class="pill">Tayyor pasport: <span id="ui-done-tenses">0</span> / 7</div>
+    <button class="btn-outline" onclick="restartShuffled()">Qayta aralashtirish</button>
+    <button class="btn-outline" onclick="toggleRef()">7 Zamon jadvali</button>
+  </div>
+</header>
+
+<main>
+  <!-- OVERALL PROGRESS -->
+  <div class="prog-wrap" id="prog-bar-wrap">
+    <span class="prog-txt" id="prog-txt">Topshiriq: 1 / 35</span>
+    <div class="prog-track">
+      <div class="prog-fill" id="prog-fill"></div>
+    </div>
+  </div>
+
+  <!-- MAIN WORKSPACE -->
+  <div class="workspace" id="view-work">
+    <!-- LEFT: INTERACTIVE ARENA -->
+    <section class="card">
+      <div class="task-header">
+        <div class="task-meta-row">
+          <span class="task-badge" id="t-badge">FORMULA YIG‘ISH</span>
+          <span class="tense-pill" id="t-tense-pill">1. Present Continuous</span>
+        </div>
+        <div class="task-title" id="t-title"></div>
+        <div class="task-hint" id="t-hint"></div>
+      </div>
+
+      <!-- FORMULA BUILDER -->
+      <div id="zone-formula" style="display:none;">
+        <div id="f-sign-badge" class="sign-label sign-pos">+ Darak formulasi</div>
+        <div class="slot-area" id="f-slot"></div>
+        <div class="pool-area" id="f-pool"></div>
+      </div>
+
+      <!-- INSTANT MULTI-SELECT (USE & KEYWORDS) -->
+      <div id="zone-select" style="display:none;">
+        <div id="s-container"></div>
+      </div>
+
+      <div class="live-status" id="live-status">
+        Kerakli javobni tanlang — tizim o‘zi tekshirib keyingi bosqichga o‘tadi.
+      </div>
+    </section>
+
+    <!-- RIGHT: LIVE TENSE PASSPORT -->
+    <aside class="passport-card">
+      <div class="passport-top">
+        <div>
+          <span>SHU ZAMON PASPORTI</span>
+          <h2 id="p-name">1. Present Continuous</h2>
+          <p id="p-uz">Hozirgi davomli zamon</p>
+        </div>
+        <div class="mini-dots" id="mini-dots"></div>
+      </div>
+
+      <div class="pass-sec">
+        <div class="pass-sec-title">Formulalar (+ / - / ?)</div>
+        <div class="pass-row locked" id="pr-pos">+ Darak formulasi</div>
+        <div class="pass-row locked" id="pr-neg">- Inkor formulasi</div>
+        <div class="pass-row locked" id="pr-ques">? So‘roq formulasi</div>
+      </div>
+
+      <div class="pass-sec">
+        <div class="pass-sec-title">Ishlatilish qoidalari (USE)</div>
+        <div id="pr-uses"></div>
+      </div>
+
+      <div class="pass-sec" style="margin-bottom:0;">
+        <div class="pass-sec-title">Kalit so‘zlar (Key Words)</div>
+        <div id="pr-kws"></div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- FINISH SCREEN -->
+  <section class="card" id="view-finish" style="display:none; text-align:center;">
+    <div style="display:inline-block; background:var(--green-soft); color:var(--green); font-size:28px; font-weight:800; padding:14px 28px; border-radius:16px; margin-bottom:12px;">
+      7 / 7 Zamon To‘liq O‘zlashtirildi!
+    </div>
+    <h2 style="margin-bottom:8px;">Barcha 7 zamonning formulalari, qoidalari va kalit so‘zlari yig‘ildi!</h2>
+    <p style="color:var(--muted); font-size:14.5px; max-width:600px; margin:0 auto 22px;">
+      Yana mustahkamlash uchun boshqa tartibda qayta aralashtirib o‘ynashingiz mumkin.
+    </p>
+    <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+      <button class="btn-primary" onclick="restartShuffled()">Yangi aralash tartibda boshlash</button>
+      <button class="btn-outline" onclick="toggleRef()">7 Zamon jadvalini ko‘rish</button>
+    </div>
+  </section>
+
+  <!-- REFERENCE TABLE -->
+  <section class="card" id="view-ref" style="display:none;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:10px;">
+      <div>
+        <h2 style="font-size:18px;">7 ta zamon — Formulalar, USE va Key Words</h2>
+        <p style="font-size:13px; color:var(--muted);">Barcha zamonlar jamlanmasi</p>
+      </div>
+      <button class="btn-outline" onclick="toggleRef()">O‘yinga qaytish</button>
+    </div>
+    <div class="nb-grid" id="ref-grid"></div>
+  </section>
+</main>
+
+<script>
+  const TENSES = [
+    {
+      num: 1,
+      id: "pres_cont",
+      name: "Present Continuous",
+      uz: "Hozirgi davomli zamon (tarjima: -yapti)",
+      formulas: [
+        { key: "pos", label: "+ Darak formulasi", cls: "sign-pos", tokens: ["S", "+", "am / is / are", "+", "V-ing"], decoys: ["V1", "was / were", "do / does"] },
+        { key: "neg", label: "- Inkor formulasi", cls: "sign-neg", tokens: ["S", "+", "am / is / are + not", "+", "V-ing"], decoys: ["don't / doesn't", "V1"] },
+        { key: "ques", label: "? So‘roq formulasi", cls: "sign-ques", tokens: ["Am / Is / Are", "+", "S", "+", "V-ing", "?"], decoys: ["Do / Does", "V1"] }
+      ],
+      uses: [
+        "1. Ayni paytda bo‘layotgan ish-harakat.",
+        "2. Shu kunlarda bo‘layotgan ish-harakatda (vaqtinchalik).",
+        "3. Rejalashtirilgan ish-harakatda (joy / vaqt aniq)."
+      ],
+      keywords: ["At the moment", "At present", "Now", "Right now", "These days", "Nowadays"]
+    },
+    {
+      num: 2,
+      id: "pres_simp",
+      name: "Present Simple",
+      uz: "Hozirgi oddiy zamon",
+      formulas: [
+        { key: "pos", label: "+ Darak formulasi", cls: "sign-pos", tokens: ["S", "+", "V1 (-s / -es)"], decoys: ["am / is / are", "V-ing", "V2"] },
+        { key: "neg", label: "- Inkor formulasi", cls: "sign-neg", tokens: ["S", "+", "don't / doesn't", "+", "V1"], decoys: ["didn't", "isn't", "V-ing"] },
+        { key: "ques", label: "? So‘roq formulasi", cls: "sign-ques", tokens: ["Do / Does", "+", "S", "+", "V1", "?"], decoys: ["Did", "Am / Is / Are", "V-ing"] }
+      ],
+      uses: [
+        "1. Takrorlanuvchi ish-harakatida.",
+        "2. Tabiat qonunida va hayot haqiqatida.",
+        "3. Jadval asosida bo‘ladigan ish-harakatlarida (TV, school, train, plane).",
+        "4. O‘zgarmas holatlarda (Non-continuous verbs: know, believe, see, remember, forget, belong, sound, need, smell, understand, think, hate, hear, like)."
+      ],
+      keywords: ["every day / week / month / year", "on Mondays / Tuesdays / Sundays", "always", "usually", "often", "sometimes", "seldom / rarely", "never", "once / twice a week"]
+    },
+    {
+      num: 3,
+      id: "past_be",
+      name: "Past Simple (fe'lsiz)",
+      uz: "O‘tgan oddiy zamon (fe'lsiz / edi)",
+      formulas: [
+        { key: "pos", label: "+ Darak formulasi", cls: "sign-pos", tokens: ["S", "+", "was / were", "+", "..."], decoys: ["did", "V2", "V-ing"] },
+        { key: "neg", label: "- Inkor formulasi", cls: "sign-neg", tokens: ["S", "+", "wasn't / weren't", "+", "..."], decoys: ["didn't", "V1"] },
+        { key: "ques", label: "? So‘roq formulasi", cls: "sign-ques", tokens: ["Was / Were", "+", "S", "+", "...", "?"], decoys: ["Did", "Am / Is / Are"] }
+      ],
+      uses: [
+        "I / he / she / it → was; you / we / they → were.",
+        "O‘tgan zamonda holat yoki joyni aytishda (fe'lsiz)."
+      ],
+      keywords: ["Yesterday", "Last week / month / year", "2 days / months / years ago", "In 2011 / In 2025"]
+    },
+    {
+      num: 4,
+      id: "past_verb",
+      name: "Past Simple (fe'l bilan)",
+      uz: "Oddiy o‘tgan zamon (fe'l bilan)",
+      formulas: [
+        { key: "pos", label: "+ Darak formulasi", cls: "sign-pos", tokens: ["S", "+", "V2 (-ed)"], decoys: ["was / were", "V1", "have / has"] },
+        { key: "neg", label: "- Inkor formulasi", cls: "sign-neg", tokens: ["S", "+", "didn't", "+", "V1"], decoys: ["V2 (-ed)", "wasn't"] },
+        { key: "ques", label: "? So‘roq formulasi", cls: "sign-ques", tokens: ["Did", "+", "S", "+", "V1", "?"], decoys: ["V2 (-ed)", "Was / Were"] }
+      ],
+      uses: [
+        "1. O‘tgan zamonda aniq bir paytda bajariladigan ish-harakat.",
+        "2. O‘lgan odam haqida gapirganda.",
+        "3. O‘tgan zamondagi odati hozirgi kunda bajarilmaydi.",
+        "4. O‘tgan zamonda ketma-ket bajarilgan ish-harakat (2 ta fe'l qatnashadi va 2 lasi ham V2 bo‘ladi)."
+      ],
+      keywords: ["Yesterday", "Last week / month / year", "2 days, months, years, centuries ago", "In 2011 / in 2025 (Hozirgi yildan past yil uchun)"]
+    },
+    {
+      num: 5,
+      id: "pres_perf",
+      name: "Present Perfect Simple",
+      uz: "Hozirgi tugallangan oddiy zamon",
+      formulas: [
+        { key: "pos", label: "+ Darak formulasi", cls: "sign-pos", tokens: ["S", "+", "have / has", "+", "V3 (-ed)"], decoys: ["V2", "V-ing", "will"] },
+        { key: "neg", label: "- Inkor formulasi", cls: "sign-neg", tokens: ["S", "+", "haven't / hasn't", "+", "V3 (-ed)"], decoys: ["didn't", "V1"] },
+        { key: "ques", label: "? So‘roq formulasi", cls: "sign-ques", tokens: ["Have / Has", "+", "S", "+", "V3 (-ed)", "?"], decoys: ["Did", "Do / Does", "V1"] }
+      ],
+      uses: [
+        "1. O‘tgan zamonda bo‘lgan bir ish-harakat, lekin uni vaqti noma'lum.",
+        "2. O‘tgan zamonda bo‘lgan va hali ham davom etayotgan ish-harakat (for / since).",
+        "3. O‘tgan zamonda bo‘lgan ish-harakat, hozir natijasi ko‘rinib tursa."
+      ],
+      keywords: ["Since / for (dan beri)", "recently / lately", "yet (gapni oxirida inkor, so‘roqda)", "ever (so‘roq, inkor gapda)", "so far", "just", "how long (so‘roq gapda)", "already"]
+    },
+    {
+      num: 6,
+      id: "fut_simp",
+      name: "Future Simple",
+      uz: "Kelasi zamon (will + V1)",
+      formulas: [
+        { key: "pos", label: "+ Darak formulasi", cls: "sign-pos", tokens: ["S", "+", "will", "+", "V1"], decoys: ["am / is / are", "V2", "V-ing"] },
+        { key: "neg", label: "- Inkor formulasi", cls: "sign-neg", tokens: ["S", "+", "will not / won't", "+", "V1"], decoys: ["don't", "didn't"] },
+        { key: "ques", label: "? So‘roq formulasi", cls: "sign-ques", tokens: ["Will", "+", "S", "+", "V1", "?"], decoys: ["Do / Does", "Did", "Am / Is / Are"] }
+      ],
+      uses: [
+        "1. Kelajakni bashorat qilganda. Bashorat 50/50% sodir bo‘ladi.",
+        "2. Ogohlantirish va do‘q-po‘pisalarda (or else / otherwise → aks holda).",
+        "3. Joyida qilingan qarorlarda."
+      ],
+      keywords: ["Tomorrow", "Next week / month / year", "Soon", "In a month / year", "In 2027 / 2028", "or else / otherwise"]
+    },
+    {
+      num: 7,
+      id: "past_cont",
+      name: "Past Continuous",
+      uz: "O‘tgan davomli zamon (tarjima: -yotgandi)",
+      formulas: [
+        { key: "pos", label: "+ Darak formulasi", cls: "sign-pos", tokens: ["S", "+", "was / were", "+", "V-ing"], decoys: ["am / is / are", "V2", "V1"] },
+        { key: "neg", label: "- Inkor formulasi", cls: "sign-neg", tokens: ["S", "+", "wasn't / weren't", "+", "V-ing"], decoys: ["didn't", "V2"] },
+        { key: "ques", label: "? So‘roq formulasi", cls: "sign-ques", tokens: ["Was / Were", "+", "S", "+", "V-ing", "?"], decoys: ["Did", "Am / Is / Are", "V2"] }
+      ],
+      uses: [
+        "1. O‘tgan zamonda aniq bir paytda bajarilayotgan ish-harakati (Boshlash va tugash vaqti aniq emas).",
+        "2. O‘tgan zamonda bir uzun ish-harakatga qisqa ish-harakat xalaqit berganda (uzun → past continuous, qisqa → past simple).",
+        "3. Ikkita uzun ish-harakat bir paytda sodir bo‘lganda (while — -ganda).",
+        "4. Hikoyalarda / Rasmlarda atrof-muhitni tasvirlashda."
+      ],
+      keywords: ["While / When / As (-ganda)", "All day / week / year", "While / As + S + was/were + V-ing", "When + S + V2"]
+    }
+  ];
+
+  // Har bir zamonning holati (jonli pasport uchun)
+  let passportState = [];
+  let deck = [];        // 35 ta chalkashtirilgan topshiriq (7 zamon * [3 formula + 1 USE + 1 KW])
+  let curIdx = 0;
+  let transitionLock = false;
+  let builtTokens = [];
+  let pickItems = [];
+  let inspectTenseIdx = 0;
+
+  function shuffle(arr) {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function isTenseComplete(tIdx) {
+    const p = passportState[tIdx];
+    return p.pos && p.neg && p.ques && p.uses && p.keywords;
+  }
+
+  function buildShuffledDeck() {
+    const raw = [];
+    TENSES.forEach((t, tIdx) => {
+      // 3 ta formula (+, -, ?)
+      t.formulas.forEach((f, fIdx) => {
+        raw.push({ kind: "formula", tIdx, fIdx });
+      });
+      // USE qoidalari
+      raw.push({ kind: "uses", tIdx });
+      // Key Words
+      raw.push({ kind: "keywords", tIdx });
+    });
+    return shuffle(raw);
+  }
+
+  function restartShuffled() {
+    passportState = TENSES.map(() => ({ pos: false, neg: false, ques: false, uses: false, keywords: false }));
+    deck = buildShuffledDeck();
+    curIdx = 0;
+    transitionLock = false;
+
+    document.getElementById('view-finish').style.display = 'none';
+    document.getElementById('view-ref').style.display = 'none';
+    document.getElementById('view-work').style.display = 'grid';
+    document.getElementById('prog-bar-wrap').style.display = 'flex';
+
+    renderCurrentTask();
+  }
+
+  function setStatus(text, type = "") {
+    const el = document.getElementById('live-status');
+    el.className = 'live-status' + (type ? ' ' + type : '');
+    el.innerHTML = text;
+  }
+
+  function renderPassport(tIdx) {
+    inspectTenseIdx = tIdx;
+    const t = TENSES[tIdx];
+    const p = passportState[tIdx];
+
+    const doneTenses = TENSES.filter((_, i) => isTenseComplete(i)).length;
+    document.getElementById('ui-done-tenses').textContent = doneTenses;
+
+    document.getElementById('p-name').textContent = `${t.num}. ${t.name}`;
+    document.getElementById('p-uz').textContent = t.uz;
+
+    document.getElementById('mini-dots').innerHTML = TENSES.map((item, i) => {
+      const done = isTenseComplete(i);
+      const cur = i === tIdx;
+      return `<div class="m-dot ${cur ? 'cur' : ''} ${done ? 'done' : ''}" title="${item.name}" onclick="renderPassport(${i})">${item.num}</div>`;
+    }).join('');
+
+    const setF = (id, unlocked, prefix, fObj) => {
+      const el = document.getElementById(id);
+      if (unlocked) {
+        el.className = 'pass-row';
+        el.innerHTML = `<strong>${prefix}</strong> <code>${fObj.tokens.join(' ')}</code>`;
+      } else {
+        el.className = 'pass-row locked';
+        el.textContent = `${prefix} formulasi hali ochilmadi`;
+      }
+    };
+
+    setF('pr-pos', p.pos, '+ Darak:', t.formulas[0]);
+    setF('pr-neg', p.neg, '- Inkor:', t.formulas[1]);
+    setF('pr-ques', p.ques, '? So‘roq:', t.formulas[2]);
+
+    const uWrap = document.getElementById('pr-uses');
+    if (p.uses) {
+      uWrap.innerHTML = t.uses.map(u => `<div class="pass-row">${u}</div>`).join('');
+    } else {
+      uWrap.innerHTML = `<div class="pass-row locked">USE qoidalari hali ochilmadi</div>`;
+    }
+
+    const kWrap = document.getElementById('pr-kws');
+    if (p.keywords) {
+      kWrap.innerHTML = `<div class="pass-kw-wrap">${t.keywords.map(k => `<span class="pass-kw">${k}</span>`).join('')}</div>`;
+    } else {
+      kWrap.innerHTML = `<div class="pass-row locked">Key Words hali ochilmadi</div>`;
+    }
+  }
+
+  function renderCurrentTask() {
+    transitionLock = false;
+    const total = deck.length;
+    document.getElementById('prog-txt').textContent = `Topshiriq: ${curIdx + 1} / ${total}`;
+    document.getElementById('prog-fill').style.width = `${Math.round((curIdx / total) * 100)}%`;
+
+    const task = deck[curIdx];
+    const t = TENSES[task.tIdx];
+    renderPassport(task.tIdx);
+
+    document.getElementById('t-tense-pill').textContent = `${t.num}. ${t.name}`;
+
+    const zForm = document.getElementById('zone-formula');
+    const zSel = document.getElementById('zone-select');
+    zForm.style.display = 'none';
+    zSel.style.display = 'none';
+
+    if (task.kind === "formula") {
+      zForm.style.display = 'block';
+      const fObj = t.formulas[task.fIdx];
+      document.getElementById('t-badge').textContent = "1-TUR • FORMULA YIG‘ISH";
+      document.getElementById('t-title').textContent = `${t.name} — «${fObj.label}»ni bloklardan yig‘ing`;
+      document.getElementById('t-hint').textContent = "Oxirgi blokni bosishingiz bilan avtomatik tekshirilib keyingisiga o‘tadi.";
+
+      const sb = document.getElementById('f-sign-badge');
+      sb.className = 'sign-label ' + fObj.cls;
+      sb.textContent = fObj.label;
+
+      setStatus("Bo‘laklarni ketma-ket bosing (xato bossangiz ustiga bosib qaytarasiz).");
+      initFormulaPool(fObj);
+    } else if (task.kind === "uses") {
+      zSel.style.display = 'block';
+      document.getElementById('t-badge').textContent = "2-TUR • ISHLATILISH QOIDALARI (USE)";
+      document.getElementById('t-title').textContent = `${t.name} zamoniga tegishli BARCHA (${t.uses.length} ta) qoidani bosing:`;
+      document.getElementById('t-hint').textContent = `Topildi: 0 / ${t.uses.length} — hammasi topilgach o‘zi keyingi savolga o‘tadi.`;
+
+      setStatus(`Shu zamonga tegishli ${t.uses.length} ta qoidani kartochkalardan toping.`);
+      initInstantSelect(t.uses, getDistractorUses(t.id, 4), false);
+    } else if (task.kind === "keywords") {
+      zSel.style.display = 'block';
+      document.getElementById('t-badge').textContent = "3-TUR • KALIT SO‘ZLAR (KEY WORDS)";
+      document.getElementById('t-title').textContent = `${t.name} zamonining BARCHA (${t.keywords.length} ta) kalit so‘zini bosing:`;
+      document.getElementById('t-hint').textContent = `Topildi: 0 / ${t.keywords.length} — hammasi topilgach o‘zi keyingi savolga o‘tadi.`;
+
+      setStatus(`Shu zamonga tegishli ${t.keywords.length} ta kalit so‘zni bosing.`);
+      initInstantSelect(t.keywords, getDistractorKeywords(t.id, 5), true);
+    }
+  }
+
+  function autoGoNext(delayMs = 750) {
+    transitionLock = true;
+    setTimeout(() => {
+      if (curIdx + 1 < deck.length) {
+        curIdx++;
+        renderCurrentTask();
+      } else {
+        document.getElementById('prog-fill').style.width = '100%';
+        document.getElementById('view-work').style.display = 'none';
+        document.getElementById('prog-bar-wrap').style.display = 'none';
+        document.getElementById('view-finish').style.display = 'block';
+      }
+    }, delayMs);
+  }
+
+  // --- AUTO FORMULA BUILDER ---
+  function initFormulaPool(fObj) {
+    builtTokens = [];
+    const slot = document.getElementById('f-slot');
+    slot.className = 'slot-area';
+
+    const mixed = shuffle([...fObj.tokens, ...fObj.decoys]);
+    document.getElementById('f-pool').innerHTML = mixed.map((tok, idx) => `
+      <button class="tok-btn" id="ftk-${idx}" onclick="pickTok('${tok.replace(/'/g, "\\'")}', ${idx})">${tok}</button>
+    `).join('');
+    drawFormulaSlot();
+  }
+
+  function pickTok(tok, idx) {
+    if (transitionLock) return;
+    document.getElementById('ftk-' + idx).disabled = true;
+    builtTokens.push({ tok, idx });
+    drawFormulaSlot();
+
+    const task = deck[curIdx];
+    const fObj = TENSES[task.tIdx].formulas[task.fIdx];
+
+    // Kerakli uzunlikka yetishi bilan avtomatik tekshiradi
+    if (builtTokens.length === fObj.tokens.length) {
+      const userStr = builtTokens.map(x => x.tok).join(' ');
+      const rightStr = fObj.tokens.join(' ');
+      const slot = document.getElementById('f-slot');
+
+      if (userStr === rightStr) {
+        slot.classList.add('ok-flash');
+        passportState[task.tIdx][fObj.key] = true;
+        renderPassport(task.tIdx);
+        setStatus(`To‘g‘ri! <strong>${rightStr}</strong> — keyingi savolga o‘tilmoqda...`, "ok");
+        autoGoNext(700);
+      } else {
+        transitionLock = true;
+        slot.classList.add('err-flash');
+        setStatus(`Xato tartib! To‘g‘risi: <strong>${rightStr}</strong> — qayta tering...`, "err");
+        setTimeout(() => {
+          transitionLock = false;
+          setStatus("Bo‘laklarni to‘g‘ri tartibda qayta bosing.");
+          initFormulaPool(fObj);
+        }, 1250);
+      }
+    }
+  }
+
+  function unpickTok(pos) {
+    if (transitionLock) return;
+    const item = builtTokens.splice(pos, 1)[0];
+    document.getElementById('ftk-' + item.idx).disabled = false;
+    drawFormulaSlot();
+  }
+
+  function drawFormulaSlot() {
+    const slot = document.getElementById('f-slot');
+    if (builtTokens.length === 0) {
+      slot.innerHTML = `<span style="color:var(--muted); font-size:13.5px;">Pastdagi bo‘laklarni ketma-ket bosing...</span>`;
+      return;
+    }
+    slot.innerHTML = builtTokens.map((x, i) => `
+      <button class="tok-btn active-tok" onclick="unpickTok(${i})">${x.tok}</button>
+    `).join('');
+  }
+
+  // --- INSTANT MULTI-SELECT (USE & KEYWORDS) ---
+  function getDistractorUses(curId, count) {
+    const pool = [];
+    TENSES.forEach(t => {
+      if (t.id !== curId) t.uses.forEach(u => pool.push(u));
+    });
+    return shuffle(pool).slice(0, count);
+  }
+
+  function getDistractorKeywords(curId, count) {
+    const curSet = new Set(TENSES.find(t => t.id === curId).keywords.map(k => k.toLowerCase()));
+    const pool = [];
+    TENSES.forEach(t => {
+      if (t.id !== curId) {
+        t.keywords.forEach(k => {
+          if (!curSet.has(k.toLowerCase()) && !pool.includes(k)) pool.push(k);
+        });
+      }
+    });
+    return shuffle(pool).slice(0, count);
+  }
+
+  function initInstantSelect(rightArr, wrongArr, isKwGrid) {
+    pickItems = shuffle([
+      ...rightArr.map(text => ({ text, isRight: true, found: false })),
+      ...wrongArr.map(text => ({ text, isRight: false, found: false }))
+    ]);
+
+    const cont = document.getElementById('s-container');
+    cont.className = isKwGrid ? 'kw-grid' : 'select-grid';
+    cont.innerHTML = pickItems.map((item, idx) => `
+      <button class="pick-card" id="pk-${idx}" onclick="instantPick(${idx})">
+        <span class="check-box" id="pkb-${idx}"></span>
+        <span>${item.text}</span>
+      </button>
+    `).join('');
+  }
+
+  function instantPick(idx) {
+    if (transitionLock) return;
+    const item = pickItems[idx];
+    if (item.found) return;
+
+    const card = document.getElementById('pk-' + idx);
+    const box = document.getElementById('pkb-' + idx);
+    const task = deck[curIdx];
+    const t = TENSES[task.tIdx];
+
+    if (item.isRight) {
+      item.found = true;
+      card.classList.add('ok');
+      card.disabled = true;
+      box.textContent = '✓';
+
+      const totalRight = pickItems.filter(x => x.isRight).length;
+      const foundNow = pickItems.filter(x => x.isRight && x.found).length;
+      document.getElementById('t-hint').textContent = `Topildi: ${foundNow} / ${totalRight}`;
+
+      if (foundNow === totalRight) {
+        if (task.kind === "uses") passportState[task.tIdx].uses = true;
+        if (task.kind === "keywords") passportState[task.tIdx].keywords = true;
+        renderPassport(task.tIdx);
+
+        setStatus(`A'lo! ${t.name} uchun barchasi topildi — keyingi savolga o‘tilmoqda...`, "ok");
+        autoGoNext(750);
+      } else {
+        setStatus(`To‘g‘ri! Yana ${totalRight - foundNow} ta qoldi.`, "ok");
+      }
+    } else {
+      card.classList.add('err-shake');
+      box.textContent = '✕';
+      setStatus(`Bu ${t.name} zamoniga tegishli emas! Boshqasini tanlang.`, "err");
+      setTimeout(() => {
+        card.classList.remove('err-shake');
+        box.textContent = '';
+      }, 700);
+    }
+  }
+
+  function toggleRef() {
+    const ref = document.getElementById('view-ref');
+    const isOpen = ref.style.display === 'block';
+    if (isOpen) {
+      ref.style.display = 'none';
+      if (curIdx >= deck.length) {
+        document.getElementById('view-finish').style.display = 'block';
+      } else {
+        document.getElementById('view-work').style.display = 'grid';
+        document.getElementById('prog-bar-wrap').style.display = 'flex';
+      }
+    } else {
+      document.getElementById('view-work').style.display = 'none';
+      document.getElementById('view-finish').style.display = 'none';
+      document.getElementById('prog-bar-wrap').style.display = 'none';
+      ref.style.display = 'block';
+    }
+  }
+
+  function renderRef() {
+    document.getElementById('ref-grid').innerHTML = TENSES.map(t => `
+      <div class="nb-card">
+        <h3>${t.num}. ${t.name} <small style="color:var(--muted); font-weight:500;">(${t.uz})</small></h3>
+        <div class="nb-formulas">
+          <div><strong>+:</strong> <code>${t.formulas[0].tokens.join(' ')}</code></div>
+          <div><strong>-:</strong> <code>${t.formulas[1].tokens.join(' ')}</code></div>
+          <div><strong>?:</strong> <code>${t.formulas[2].tokens.join(' ')}</code></div>
+        </div>
+        <div>
+          <strong style="font-size:12px; color:var(--teal);">USE (ISHLATILISHI):</strong>
+          <ul class="nb-ul">
+            ${t.uses.map(u => `<li>${u}</li>`).join('')}
+          </ul>
+        </div>
+        <div>
+          <strong style="font-size:12px; color:var(--indigo);">KEY WORDS:</strong>
+          <div class="nb-kws" style="margin-top:4px;">
+            ${t.keywords.map(k => `<span class="nb-kw">${k}</span>`).join('')}
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  renderRef();
+  restartShuffled();
+</script>
+</body>
+</html>
